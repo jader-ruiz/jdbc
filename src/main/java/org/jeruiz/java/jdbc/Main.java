@@ -1,8 +1,12 @@
 package org.jeruiz.java.jdbc;
 
+import org.jeruiz.java.jdbc.models.Producto;
+import org.jeruiz.java.jdbc.repository.ProductoRepositorioImpl;
+import org.jeruiz.java.jdbc.repository.Repository;
 import org.jeruiz.java.jdbc.util.ConexionBaseDatos;
 
 import java.sql.*;
+import java.util.Date;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -11,20 +15,28 @@ public class Main {
 
 
         // try with resources, without .close();
-        try (Connection conn = ConexionBaseDatos.getInstance();
-            Statement stmt = conn.createStatement();
-            ResultSet resultado = stmt.executeQuery("SELECT * FROM productos")) {
+        try (Connection conn = ConexionBaseDatos.getInstance()) {
 
-            while (resultado.next()){
-                System.out.print(resultado.getInt("id"));
-                System.out.print(" | ");
-                System.out.print(resultado.getString("nombre"));
-                System.out.print(" | ");
-                System.out.print(resultado.getInt("precio"));
-                System.out.print("$ | ");
-                System.out.print(resultado.getDate("fecha_registro"));
-                System.out.println();
-            }
+            Repository<Producto> repository = new ProductoRepositorioImpl();
+            System.out.println("======= Listar =======");
+            repository.listar().forEach(System.out::println);
+
+            System.out.println("======= Obtener por id =======");
+            System.out.println(repository.porId(1));
+
+            System.out.println("======= Insertar nuevo producto =======");
+            /*
+            repository.guardar(new Producto("papel higiénico", 6, new Date()));
+            System.out.println("Producto guardado con éxito");
+             */
+            repository.listar().forEach(System.out::println);
+
+            System.out.println("======= Modificar =======");
+            // repository.guardar(new Producto(100,"papel higiénico profesional", 4));
+            repository.listar().forEach(System.out::println);
+
+            System.out.println("======= Eliminar =======");
+            // repository.eliminar(5);
 
         } catch (SQLException e) {
             throw new RuntimeException(e);

@@ -11,6 +11,18 @@ public class Producto {
     public Producto() {
     }
 
+    public Producto(String nombre, Integer precio, Date fechaRegistro) {
+        this.nombre = nombre;
+        this.precio = precio;
+        this.fechaRegistro = fechaRegistro;
+    }
+
+    public Producto(Integer precio, String nombre, int id) {
+        this.precio = precio;
+        this.nombre = nombre;
+        this.id = id;
+    }
+
     public Producto(int id, String nombre, Integer precio, Date fechaRegistro) {
         this.id = id;
         this.nombre = nombre;
@@ -50,5 +62,11 @@ public class Producto {
         this.fechaRegistro = fechaRegistro;
     }
 
-
+    @Override
+    public String toString() {
+        return id +
+                " | " + nombre +
+                " | " + precio +
+                " | " + fechaRegistro;
+    }
 }
