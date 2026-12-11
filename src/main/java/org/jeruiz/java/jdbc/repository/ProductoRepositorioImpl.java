@@ -1,5 +1,6 @@
 package org.jeruiz.java.jdbc.repository;
 
+import org.jeruiz.java.jdbc.models.Categoria;
 import org.jeruiz.java.jdbc.models.Producto;
 import org.jeruiz.java.jdbc.util.ConexionBaseDatos;
 
@@ -18,7 +19,8 @@ public class ProductoRepositorioImpl implements Repository<Producto>{
         List<Producto> productos = new ArrayList<>();
 
         try(Statement stmt = getConnection().createStatement();
-            ResultSet rs = stmt.executeQuery("SELECT * FROM productos")) {
+            ResultSet rs = stmt.executeQuery("SELECT p.*, c.nombre AS categoria FROM productos AS p " +
+                    "INNER JOIN categorias AS c ON (p.categoria_id = c.id)")) {
 
             while(rs.next()){
                 Producto p = createProducto(rs);
@@ -36,7 +38,8 @@ public class ProductoRepositorioImpl implements Repository<Producto>{
         Producto p = null;
 
         try(PreparedStatement stmt = getConnection().
-                prepareStatement("SELECT * FROM productos WHERE id = ?")){
+                prepareStatement("SELECT p.*, c.nombre AS categoria FROM productos AS p " +
+                        "INNER JOIN categorias AS c ON (p.categoria_id = c.id) WHERE p.id = ?")){
             stmt.setInt(1,id);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
@@ -55,17 +58,20 @@ public class ProductoRepositorioImpl implements Repository<Producto>{
     public void guardar(Producto producto) {
         String sql;
         if (producto.getId() > 0) {
-            sql = "UPDATE productos SET nombre=?, precio=? WHERE id=?";
+            sql = "UPDATE productos SET nombre=?, precio=?, categoria_id=? WHERE id=?";
         } else {
-            sql = "INSERT INTO productos(nombre, precio, fecha_registro) VALUES(?, ?, ?)";
+            sql = "INSERT INTO productos(nombre, precio, categoria_id, fecha_registro) VALUES(?, ?, ?, ?)";
         }
         try(PreparedStatement stmt = getConnection().prepareStatement(sql)) {
             stmt.setString(1,producto.getNombre());
             stmt.setInt(2,producto.getPrecio());
+            stmt.setInt(3,producto.getCategoria().getId());
+
             if (producto.getId() > 0) {
-                stmt.setInt(3,producto.getId());
+                stmt.setInt(4,producto.getId());
             } else {
-                stmt.setDate(3,new Date(producto.getFechaRegistro().getTime()));
+                stmt.setDate(4,new Date(producto.getFechaRegistro().getTime()));
+
             }
             stmt.executeUpdate(); // no ResultSet porque no devuelve nada
         } catch (SQLException e) {
@@ -85,6 +91,6 @@ public class ProductoRepositorioImpl implements Repository<Producto>{
     }
 
     private static Producto createProducto(ResultSet rs) throws SQLException {
-        return new Producto(rs.getInt(1), rs.getString(2), rs.getInt(3), rs.getDate(4));
+        return new Producto(rs.getInt(1), rs.getString(2), rs.getInt(3), rs.getDate(4), new Categoria(rs.getInt("categoria_id"),rs.getString("categoria")));
     }
 }
