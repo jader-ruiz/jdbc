@@ -1,12 +1,11 @@
-package org.jeruiz.java.jdbc;
+package org.jeruiz.jdbc.aprendizaje;
 
-import org.jeruiz.java.jdbc.models.Producto;
-import org.jeruiz.java.jdbc.repository.ProductoRepositorioImpl;
-import org.jeruiz.java.jdbc.repository.Repository;
-import org.jeruiz.java.jdbc.util.ConexionBaseDatos;
+import org.jeruiz.jdbc.aprendizaje.models.Producto;
+import org.jeruiz.jdbc.aprendizaje.repository.ProductoRepositorioImpl;
+import org.jeruiz.jdbc.aprendizaje.repository.Repository;
+import org.jeruiz.jdbc.aprendizaje.util.ConexionBaseDatos;
 
 import java.sql.*;
-import java.util.Date;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.

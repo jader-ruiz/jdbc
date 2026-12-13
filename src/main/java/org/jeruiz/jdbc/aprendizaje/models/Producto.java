@@ -1,4 +1,4 @@
-package org.jeruiz.java.jdbc.models;
+package org.jeruiz.jdbc.aprendizaje.models;
 
 import java.util.Date;
 

@@ -1,11 +1,8 @@
-package org.jeruiz.java.jdbc;
+package org.jeruiz.jdbc.aprendizaje;
 
-import org.jeruiz.java.jdbc.models.Categoria;
-import org.jeruiz.java.jdbc.models.Producto;
-import org.jeruiz.java.jdbc.repository.ProductoRepositorioImpl;
-import org.jeruiz.java.jdbc.repository.Repository;
-
-import java.util.Date;
+import org.jeruiz.jdbc.aprendizaje.models.Producto;
+import org.jeruiz.jdbc.aprendizaje.repository.ProductoRepositorioImpl;
+import org.jeruiz.jdbc.aprendizaje.repository.Repository;
 
 public class MainRelacion {
     public static void main(String[] args) {

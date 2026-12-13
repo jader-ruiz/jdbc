@@ -1,4 +1,4 @@
-package org.jeruiz.java.jdbc.util;
+package org.jeruiz.jdbc.aprendizaje.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

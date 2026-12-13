@@ -1,8 +1,8 @@
-package org.jeruiz.java.jdbc.repository;
+package org.jeruiz.jdbc.aprendizaje.repository;
 
-import org.jeruiz.java.jdbc.models.Categoria;
-import org.jeruiz.java.jdbc.models.Producto;
-import org.jeruiz.java.jdbc.util.ConexionBaseDatos;
+import org.jeruiz.jdbc.aprendizaje.models.Categoria;
+import org.jeruiz.jdbc.aprendizaje.models.Producto;
+import org.jeruiz.jdbc.aprendizaje.util.ConexionBaseDatos;
 
 import java.sql.*;
 import java.util.ArrayList;

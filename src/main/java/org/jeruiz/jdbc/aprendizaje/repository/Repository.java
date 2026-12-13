@@ -1,4 +1,4 @@
-package org.jeruiz.java.jdbc.repository;
+package org.jeruiz.jdbc.aprendizaje.repository;
 
 import java.util.List;
 
