@@ -1,4 +1,4 @@
-package org.jeruiz.jdbc.aprendizaje.closejdbc.models;
+package closejdbc.models;
 
 import java.util.Date;
 
