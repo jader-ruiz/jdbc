@@ -1,4 +1,4 @@
-package closejdbc.models;
+package org.jeruiz.jdbc.aprendizaje.closejdbc.models;
 
 public class Categoria {
     private int id;
