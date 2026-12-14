@@ -1,4 +1,4 @@
-package closejdbc.util;
+package org.jeruiz.jdbc.aprendizaje.closejdbc.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

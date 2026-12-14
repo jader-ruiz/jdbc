@@ -1,8 +1,8 @@
-package closejdbc.repository;
+package org.jeruiz.jdbc.aprendizaje.closejdbc.repository;
 
-import closejdbc.models.Categoria;
-import closejdbc.models.Producto;
-import closejdbc.util.ConexionBaseDatos;
+import org.jeruiz.jdbc.aprendizaje.closejdbc.models.Categoria;
+import org.jeruiz.jdbc.aprendizaje.closejdbc.models.Producto;
+import org.jeruiz.jdbc.aprendizaje.closejdbc.util.ConexionBaseDatos;
 
 import java.sql.*;
 import java.util.ArrayList;

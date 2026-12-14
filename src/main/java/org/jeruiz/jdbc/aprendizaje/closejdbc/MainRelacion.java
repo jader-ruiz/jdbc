@@ -1,8 +1,8 @@
-package closejdbc;
+package org.jeruiz.jdbc.aprendizaje.closejdbc;
 
-import closejdbc.models.Producto;
-import closejdbc.repository.ProductoRepositorioImpl;
-import closejdbc.repository.Repository;
+import org.jeruiz.jdbc.aprendizaje.closejdbc.models.Producto;
+import org.jeruiz.jdbc.aprendizaje.closejdbc.repository.ProductoRepositorioImpl;
+import org.jeruiz.jdbc.aprendizaje.closejdbc.repository.Repository;
 
 public class MainRelacion {
     public static void main(String[] args) {
