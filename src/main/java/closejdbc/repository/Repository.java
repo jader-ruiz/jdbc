@@ -1,4 +1,4 @@
-package org.jeruiz.jdbc.aprendizaje.closejdbc.repository;
+package closejdbc.repository;
 
 import java.util.List;
 

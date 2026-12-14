@@ -1,8 +1,12 @@
-package org.jeruiz.jdbc.aprendizaje.closejdbc;
+package closejdbc;
 
-import org.jeruiz.jdbc.aprendizaje.closejdbc.models.Producto;
-import org.jeruiz.jdbc.aprendizaje.closejdbc.repository.ProductoRepositorioImpl;
-import org.jeruiz.jdbc.aprendizaje.closejdbc.repository.Repository;
+import closejdbc.models.Producto;
+import closejdbc.repository.ProductoRepositorioImpl;
+import closejdbc.repository.Repository;
+import closejdbc.util.ConexionBaseDatos;
+
+import java.sql.Connection;
+import java.sql.SQLException;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
