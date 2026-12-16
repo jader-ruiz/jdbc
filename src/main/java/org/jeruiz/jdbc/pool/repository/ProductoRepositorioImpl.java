@@ -1,8 +1,8 @@
-package closejdbc.repository;
+package org.jeruiz.jdbc.pool.repository;
 
-import closejdbc.models.Categoria;
-import closejdbc.models.Producto;
-import closejdbc.util.ConexionBaseDatos;
+import org.jeruiz.jdbc.pool.models.Categoria;
+import org.jeruiz.jdbc.pool.models.Producto;
+import org.jeruiz.jdbc.pool.util.ConexionBaseDatos;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -11,14 +11,14 @@ import java.util.List;
 public class ProductoRepositorioImpl implements Repository<Producto> {
 
     private Connection getConnection() throws SQLException {
-        return ConexionBaseDatos.getInstance();
+        return ConexionBaseDatos.getConnection();
     }
 
     @Override
     public List<Producto> listar() {
         List<Producto> productos = new ArrayList<>();
 
-        try(Connection conn = getConnection();
+        try(Connection conn = getConnection(); // Aquí no se cierra la conexión, sino que se libera
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery("SELECT p.*, c.nombre AS categoria FROM productos AS p " +
                     "INNER JOIN categorias AS c ON (p.categoria_id = c.id)")

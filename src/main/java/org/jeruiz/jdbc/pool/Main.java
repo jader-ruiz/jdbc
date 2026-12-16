@@ -1,12 +1,8 @@
-package closejdbc;
+package org.jeruiz.jdbc.pool;
 
-import closejdbc.models.Producto;
-import closejdbc.repository.ProductoRepositorioImpl;
-import closejdbc.repository.Repository;
-import closejdbc.util.ConexionBaseDatos;
-
-import java.sql.Connection;
-import java.sql.SQLException;
+import org.jeruiz.jdbc.pool.models.Producto;
+import org.jeruiz.jdbc.pool.repository.ProductoRepositorioImpl;
+import org.jeruiz.jdbc.pool.repository.Repository;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
