@@ -11,7 +11,19 @@ public class ProductoRepositorioImpl implements Repository<Producto> {
 
     private Connection conn;
 
+    public ProductoRepositorioImpl() {
+
+    }
+
     public ProductoRepositorioImpl(Connection conn) {
+        this.conn = conn;
+    }
+
+    public Connection getConn() {
+        return conn;
+    }
+
+    public void setConn(Connection conn) {
         this.conn = conn;
     }
 

@@ -9,6 +9,17 @@ import java.util.List;
 public class CategoriaRepositorioImpl implements Repository<Categoria> {
     private Connection conn;
 
+    public CategoriaRepositorioImpl() {
+    }
+
+    public Connection getConn() {
+        return conn;
+    }
+
+    public void setConn(Connection conn) {
+        this.conn = conn;
+    }
+
     public CategoriaRepositorioImpl(Connection conn) {
         this.conn = conn;
     }
